@@ -13,7 +13,7 @@ int main() {
 
     int count = 0;
 
-    for (int i = 3; i < 2 * n; i += 2) {
+    for (int i = 1; i < 2 * n; i += 2) {
         if (count < k && r[i] - 1 > r[i - 1] && r[i] - 1 > r[i + 1]) {
             r[i]--;
             count++;
