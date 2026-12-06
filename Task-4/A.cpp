@@ -1,5 +1,6 @@
 #include <iostream>
 using namespace std;
+
 int main() {
     int n;
     cin >> n;
@@ -7,12 +8,15 @@ int main() {
         int x;
         cin >> x;
         int count = 0;
-        for (int j = 1; j <= x; j++) {
-        if (x % j == 0) {
-            count++;
+        for (int j = 1; j * j <= x; j++) {
+            if (x % j == 0) {
+                count++;
+                if (j != x / j) {
+                    count++;
+                }
             }
         }
-    cout << count << endl;
+        cout << count << endl;
     }
     return 0;
 }
