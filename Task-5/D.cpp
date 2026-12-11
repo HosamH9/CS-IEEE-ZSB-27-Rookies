@@ -1,25 +1,35 @@
 #include <iostream>
-#include <unordered_map>
+#include <algorithm>
 using namespace std;
 
 int main() {
     int n, x;
     cin >> n >> x;
 
-    unordered_map<int, int> mp;
+    pair<int, int> a[200005];
 
     for (int i = 0; i < n; i++) {
-        int a;
-        cin >> a;
+        cin >> a[i].first;
+        a[i].second = i + 1;
+    }
 
-        int needed = x - a;
+    sort(a, a + n);
 
-        if (mp.find(needed) != mp.end()) {
-            cout << mp[needed] << " " << i + 1;
+    int l = 0, r = n - 1;
+
+    while (l < r) {
+        int sum = a[l].first + a[r].first;
+
+        if (sum == x) {
+            cout << a[l].second << " " << a[r].second;
             return 0;
         }
-
-        mp[a] = i + 1;
+        else if (sum < x) {
+            l++;
+        }
+        else {
+            r--;
+        }
     }
 
     cout << "IMPOSSIBLE";
